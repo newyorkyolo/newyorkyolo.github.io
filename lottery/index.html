@@ -66,7 +66,7 @@ body.live .poster{display:none}
 body.live.has-poster .bgblur{display:block;position:absolute;inset:-6%;z-index:0;background-size:cover;background-position:center 20%;filter:blur(46px) saturate(1.25);opacity:.62;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%);mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%)}
 body.live .poster,body.live .draw,body.live .record{z-index:1}
-body.live.has-poster .poster{display:block;position:relative;height:100%;aspect-ratio:2.5/1;margin-top:0;border-radius:0;
+body.live.has-poster .poster{display:block;position:relative;height:100%;aspect-ratio:3.3/1;margin-top:0;border-radius:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);mask-composite:intersect}
 body.live .rec{background:rgba(13,11,14,.55);backdrop-filter:blur(6px);border-color:rgba(242,196,109,.28)}
@@ -120,28 +120,28 @@ body.live.has-poster .poster{-webkit-mask-image:none;mask-image:none;border-radi
 .medal{position:absolute;left:1.5cqw;top:1.5cqw;width:5.4cqw;height:5.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C4,#D9B45F 55%,#8a6420);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1c06;box-shadow:0 0 0 .3cqw #0a0c18,0 0 0 .5cqw rgba(217,180,95,.7);z-index:1}
 .medal b{font-size:3.2cqw;line-height:1;font-weight:900}.medal s{text-decoration:none;font-size:1.4cqw;font-weight:700;line-height:1}
 .poster .pi{position:absolute;left:0;top:0;width:100%;height:12.6cqw;object-fit:cover;display:block;border-bottom:1px solid rgba(217,180,95,.6)}
-.lgbox{position:absolute;left:0;right:0;top:7cqw;height:9cqw;display:flex;align-items:center;justify-content:center}.ptx{position:absolute;left:0;right:0;top:13.2cqw;bottom:.8cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;text-align:center}
-.pn{font-size:3.4cqw;font-weight:900;color:#F6E3A8;letter-spacing:.03em;line-height:1.1;white-space:nowrap}.pn.sm{font-size:3cqw}
-.lg{display:block;height:5.8cqw;width:auto;max-width:92%}.lg.wide{height:auto;width:17.5cqw}.lg.fut{height:6.6cqw}.lg.sq{height:5.8cqw;border-radius:.5cqw}.lgrow{display:flex;align-items:center;gap:1cqw}
-.ps{font-size:1.4cqw;color:#CDBE95;letter-spacing:.06em;white-space:nowrap}
-.ps.off{font-size:3.3cqw;font-weight:900;color:#ff8a6a;letter-spacing:.02em;line-height:1}.ps.off small{font-size:1.8cqw}
+.lgbox{position:absolute;left:0;right:0;top:7cqw;height:9cqw;display:flex;align-items:center;justify-content:center}.ptx{position:absolute;left:0;right:0;top:12.2cqw;bottom:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;text-align:center}
+.pn{font-size:3cqw;font-weight:900;color:#F6E3A8;letter-spacing:.03em;line-height:1.1;white-space:nowrap}.pn.sm{font-size:3cqw}
+.lg{display:block;height:6.6cqw;width:auto;max-width:92%}.lg.wide{height:auto;width:19.5cqw}.lg.fut{height:5.9cqw}.lg.sq{height:6.6cqw;border-radius:.5cqw}.lgrow{display:flex;align-items:center;gap:1cqw}
+.ps{font-size:1.05cqw;color:#CDBE95;letter-spacing:.06em;white-space:nowrap}
+.ps.off{font-size:2.5cqw;font-weight:900;color:#ff8a6a;letter-spacing:.02em;line-height:1}.ps.off small{font-size:1.4cqw}
 /* 高級感の再設計：外枠・パネルをなくして背景（夜景）と一体化。カードはすりガラス＋細い金線 */
-body.live.has-poster .poster{background:none;box-shadow:none;border-radius:0;
+body.live.has-poster .poster{background:linear-gradient(180deg,rgba(3,5,12,.86),rgba(3,5,12,.8) 70%,rgba(3,5,12,.55));box-shadow:none;border-radius:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 4%,#000 92%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 4%,#000 92%,transparent 100%);mask-composite:intersect}
 .poster::before{display:none}
-.poster .pt{top:3cqw;z-index:3}
-.pt1{font-size:1.4cqw;letter-spacing:.42em;color:#E8CF8E;text-shadow:0 .2cqw 1.2cqw rgba(0,0,0,.8)}
-.pt3{font-size:7.4cqw;letter-spacing:.2em;font-weight:700;margin-top:.8cqw;filter:drop-shadow(0 .3cqw 1.4cqw rgba(0,0,0,.85))}
+.poster .pt{top:1.8cqw;z-index:3}
+.pt1{font-size:1.05cqw;letter-spacing:.42em;color:#E8CF8E;text-shadow:0 .2cqw 1.2cqw rgba(0,0,0,.8)}
+.pt3{font-size:5cqw;letter-spacing:.2em;font-weight:700;margin-top:.3cqw;filter:drop-shadow(0 .3cqw 1.4cqw rgba(0,0,0,.85))}
 .pt4{font-size:1.3cqw;letter-spacing:.5em;color:#E8CF8E;margin-top:.9cqw;text-shadow:0 .2cqw 1.2cqw rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;gap:2cqw}
 .pt4::before,.pt4::after{content:"";width:9cqw;height:1px;background:linear-gradient(90deg,transparent,rgba(232,207,142,.9))}
 .pt4::after{transform:scaleX(-1)}
-.pc{background:linear-gradient(180deg,rgba(14,18,34,.50),rgba(6,8,18,.66));-webkit-backdrop-filter:blur(2.2cqw);backdrop-filter:blur(2.2cqw);border:1px solid rgba(232,207,142,.5);border-radius:.4cqw;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.45)}
-.medal{left:50%;top:1.3cqw;transform:translateX(-50%);width:3.6cqw;height:3.6cqw;box-shadow:0 0 0 .25cqw rgba(7,8,15,.7),0 0 0 .4cqw rgba(232,207,142,.6)}
-.medal b{font-size:2.1cqw}.medal s{font-size:.95cqw}
-.lgbox{top:5.4cqw;height:7.6cqw}
-.ps{color:#E3D3A4}.ptx{justify-content:flex-start;bottom:1.4cqw}.ptx .pill{margin-top:auto}
-.pill{margin-top:.4cqw;font-size:1.5cqw;font-weight:700;color:#2a1c06;background:linear-gradient(180deg,#F6E3A8,#C99A3E);border-radius:99px;padding:.2cqw 2cqw;letter-spacing:.1em}
+.pc{background:linear-gradient(180deg,rgba(20,24,44,.78),rgba(8,10,22,.88));-webkit-backdrop-filter:blur(2.2cqw);backdrop-filter:blur(2.2cqw);border:1px solid rgba(232,207,142,.5);border-radius:.4cqw;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.45)}
+.medal{left:50%;top:.9cqw;transform:translateX(-50%);width:2.8cqw;height:2.8cqw;box-shadow:0 0 0 .25cqw rgba(7,8,15,.7),0 0 0 .4cqw rgba(232,207,142,.6)}
+.medal b{font-size:1.65cqw}.medal s{font-size:.75cqw}
+.lgbox{top:3.8cqw;height:8.2cqw}
+.ps{color:#E3D3A4}.ptx{justify-content:flex-start;bottom:1cqw}.ptx .pill{margin-top:auto}
+.pill{margin-top:.3cqw;font-size:1.1cqw;font-weight:700;color:#2a1c06;background:linear-gradient(180deg,#F6E3A8,#C99A3E);border-radius:99px;padding:.2cqw 2cqw;letter-spacing:.1em}
 body.live .prize{font-family:var(--serif);font-weight:700;letter-spacing:.16em;color:transparent;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text}
 body.live .slot{font-family:var(--serif);font-weight:700;letter-spacing:.04em;color:#FBF6EA;text-shadow:0 2px 24px rgba(217,180,95,.35)}
 body.live .slot.win{text-shadow:0 0 32px rgba(246,227,168,.75),0 0 8px rgba(217,180,95,.6)}
@@ -236,19 +236,19 @@ body.live .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width
       <div class="pt3">大抽選会</div>
       
     </div>
-    <div class="pc" style="left:2.4%;top:14cqw;width:22.8%;height:23cqw">
+    <div class="pc" style="left:2.4%;top:9.6cqw;width:22.8%;height:19.8cqw">
       <div class="medal"><b>1</b><s>等</s></div>
       <div class="lgbox"><img class="lg" src="img/logo-yogibo.svg" alt="Yogibo"></div><div class="ptx"><div class="ps">ヨギボー</div><div class="pill">2名様</div></div>
     </div>
-    <div class="pc" style="left:26.8%;top:14cqw;width:22.8%;height:23cqw">
+    <div class="pc" style="left:26.8%;top:9.6cqw;width:22.8%;height:19.8cqw">
       <div class="medal"><b>2</b><s>等</s></div>
       <div class="lgbox"><img class="lg wide" src="img/logo-linc.png" alt="LINC ORIGINAL MAKERS"></div><div class="ptx"><div class="pill">3名様</div></div>
     </div>
-    <div class="pc" style="left:51.2%;top:14cqw;width:22.8%;height:23cqw">
+    <div class="pc" style="left:51.2%;top:9.6cqw;width:22.8%;height:19.8cqw">
       <div class="medal"><b>3</b><s>等</s></div>
       <div class="lgbox"><div class="lgrow"><img class="lg sq" src="img/logo-furoya.png" alt=""><span class="pn">Furoya</span></div></div><div class="ptx"><div class="ps">サウナ 無料招待</div><div class="pill">2名様</div></div>
     </div>
-    <div class="pc" style="left:75.6%;top:14cqw;width:22.8%;height:23cqw">
+    <div class="pc" style="left:75.6%;top:9.6cqw;width:22.8%;height:19.8cqw">
       <div class="medal"><b>4</b><s>等</s></div>
       <div class="lgbox"><img class="lg fut" src="img/logo-futago.png" alt="Izakaya Futago"></div><div class="ptx"><div class="ps off">30<small>%</small> OFF</div><div class="pill">3名様</div></div>
     </div>
@@ -280,7 +280,7 @@ body.live .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width
 </div>
 
 <script>
-window.LOTTERY_ENC = {"salt": "ZAS3D6q+9r6Qr2H0NU4x8Q==", "iv": "xW76vzLFXsirhaFO", "iter": 600000, "data": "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"};
+window.LOTTERY_ENC = {"salt": "7V5IjCUOIoRsSMslWrZs4A==", "iv": "Cp1Np7SyJPjU3OD8", "iter": 600000, "data": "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"};
 window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 Furoya サウナ無料招待 ×2\n2等 LINC ORIGINAL MAKERS ×3\n1等 Yogibo ×2";
 </script>
 <script>
@@ -425,7 +425,7 @@ window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 Furoya サウ�
   }
 
   // 「1等 Yogibo ×3」のように、先頭の「N等」でポスターの枠を光らせる
-  var HL = { 1: [2.4, 35, 22.8, 57.5], 2: [26.8, 35, 22.8, 57.5], 3: [51.2, 35, 22.8, 57.5], 4: [75.6, 35, 22.8, 57.5] };
+  var HL = { 1: [2.4, 31.7, 22.8, 65.3], 2: [26.8, 31.7, 22.8, 65.3], 3: [51.2, 31.7, 22.8, 65.3], 4: [75.6, 31.7, 22.8, 65.3] };
   function tierOf(name){
     var m = String(name).match(/^\s*([1-9１-９])\s*等/);
     return m ? parseInt(m[1].replace(/[１-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }), 10) : 0;
