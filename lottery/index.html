@@ -66,7 +66,7 @@ body.live .poster{display:none}
 body.live.has-poster .bgblur{display:block;position:absolute;inset:-6%;z-index:0;background-size:cover;background-position:center 20%;filter:blur(46px) saturate(1.25);opacity:.62;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%);mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%)}
 body.live .poster,body.live .draw,body.live .record{z-index:1}
-body.live.has-poster .poster{display:block;position:relative;height:100%;aspect-ratio:2.1/1;margin-top:0;border-radius:0;
+body.live.has-poster .poster{display:block;position:relative;height:100%;aspect-ratio:2.5/1;margin-top:0;border-radius:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);mask-composite:intersect}
 body.live .rec{background:rgba(13,11,14,.55);backdrop-filter:blur(6px);border-color:rgba(242,196,109,.28)}
@@ -120,28 +120,28 @@ body.live.has-poster .poster{-webkit-mask-image:none;mask-image:none;border-radi
 .medal{position:absolute;left:1.5cqw;top:1.5cqw;width:5.4cqw;height:5.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C4,#D9B45F 55%,#8a6420);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1c06;box-shadow:0 0 0 .3cqw #0a0c18,0 0 0 .5cqw rgba(217,180,95,.7);z-index:1}
 .medal b{font-size:3.2cqw;line-height:1;font-weight:900}.medal s{text-decoration:none;font-size:1.4cqw;font-weight:700;line-height:1}
 .poster .pi{position:absolute;left:0;top:0;width:100%;height:12.6cqw;object-fit:cover;display:block;border-bottom:1px solid rgba(217,180,95,.6)}
-.lgbox{position:absolute;left:0;right:0;top:7cqw;height:9cqw;display:flex;align-items:center;justify-content:center}.ptx{position:absolute;left:0;right:0;top:16.5cqw;bottom:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;text-align:center}
-.pn{font-size:3.9cqw;font-weight:900;color:#F6E3A8;letter-spacing:.03em;line-height:1.1;white-space:nowrap}.pn.sm{font-size:3cqw}
-.lg{display:block;height:7cqw;width:auto;max-width:92%}.lg.wide{height:auto;width:20cqw}.lg.fut{height:8cqw}.lg.sq{height:7cqw;border-radius:.5cqw}.lgrow{display:flex;align-items:center;gap:1cqw}
-.ps{font-size:1.65cqw;color:#CDBE95;letter-spacing:.06em;white-space:nowrap}
-.ps.off{font-size:4cqw;font-weight:900;color:#ff8a6a;letter-spacing:.02em;line-height:1}.ps.off small{font-size:2.2cqw}
+.lgbox{position:absolute;left:0;right:0;top:7cqw;height:9cqw;display:flex;align-items:center;justify-content:center}.ptx{position:absolute;left:0;right:0;top:13.2cqw;bottom:.8cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;text-align:center}
+.pn{font-size:3.4cqw;font-weight:900;color:#F6E3A8;letter-spacing:.03em;line-height:1.1;white-space:nowrap}.pn.sm{font-size:3cqw}
+.lg{display:block;height:5.8cqw;width:auto;max-width:92%}.lg.wide{height:auto;width:17.5cqw}.lg.fut{height:6.6cqw}.lg.sq{height:5.8cqw;border-radius:.5cqw}.lgrow{display:flex;align-items:center;gap:1cqw}
+.ps{font-size:1.4cqw;color:#CDBE95;letter-spacing:.06em;white-space:nowrap}
+.ps.off{font-size:3.3cqw;font-weight:900;color:#ff8a6a;letter-spacing:.02em;line-height:1}.ps.off small{font-size:1.8cqw}
 /* 高級感の再設計：外枠・パネルをなくして背景（夜景）と一体化。カードはすりガラス＋細い金線 */
 body.live.has-poster .poster{background:none;box-shadow:none;border-radius:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 4%,#000 92%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 4%,#000 92%,transparent 100%);mask-composite:intersect}
 .poster::before{display:none}
 .poster .pt{top:3cqw}
-.pt1{font-size:1.7cqw;letter-spacing:.42em;color:#E8CF8E;text-shadow:0 .2cqw 1.2cqw rgba(0,0,0,.8)}
-.pt3{font-size:8cqw;letter-spacing:.2em;font-weight:700;margin-top:.8cqw;filter:drop-shadow(0 .3cqw 1.4cqw rgba(0,0,0,.85))}
-.pt4{font-size:1.55cqw;letter-spacing:.5em;color:#E8CF8E;margin-top:1.2cqw;text-shadow:0 .2cqw 1.2cqw rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;gap:2cqw}
+.pt1{font-size:1.4cqw;letter-spacing:.42em;color:#E8CF8E;text-shadow:0 .2cqw 1.2cqw rgba(0,0,0,.8)}
+.pt3{font-size:7.4cqw;letter-spacing:.2em;font-weight:700;margin-top:.8cqw;filter:drop-shadow(0 .3cqw 1.4cqw rgba(0,0,0,.85))}
+.pt4{font-size:1.3cqw;letter-spacing:.5em;color:#E8CF8E;margin-top:.9cqw;text-shadow:0 .2cqw 1.2cqw rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;gap:2cqw}
 .pt4::before,.pt4::after{content:"";width:9cqw;height:1px;background:linear-gradient(90deg,transparent,rgba(232,207,142,.9))}
 .pt4::after{transform:scaleX(-1)}
 .pc{background:linear-gradient(180deg,rgba(14,18,34,.50),rgba(6,8,18,.66));-webkit-backdrop-filter:blur(2.2cqw);backdrop-filter:blur(2.2cqw);border:1px solid rgba(232,207,142,.5);border-radius:.4cqw;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.45)}
-.medal{left:50%;top:1.6cqw;transform:translateX(-50%);width:4.2cqw;height:4.2cqw;box-shadow:0 0 0 .25cqw rgba(7,8,15,.7),0 0 0 .4cqw rgba(232,207,142,.6)}
-.medal b{font-size:2.5cqw}.medal s{font-size:1.1cqw}
-.lgbox{top:7.2cqw}
-.ps{color:#E3D3A4}
-.pill{margin-top:.6cqw;font-size:1.8cqw;font-weight:700;color:#2a1c06;background:linear-gradient(180deg,#F6E3A8,#C99A3E);border-radius:99px;padding:.2cqw 2cqw;letter-spacing:.1em}
+.medal{left:50%;top:1.3cqw;transform:translateX(-50%);width:3.6cqw;height:3.6cqw;box-shadow:0 0 0 .25cqw rgba(7,8,15,.7),0 0 0 .4cqw rgba(232,207,142,.6)}
+.medal b{font-size:2.1cqw}.medal s{font-size:.95cqw}
+.lgbox{top:5.4cqw;height:7.6cqw}
+.ps{color:#E3D3A4}.ptx{justify-content:flex-start;bottom:1.4cqw}.ptx .pill{margin-top:auto}
+.pill{margin-top:.4cqw;font-size:1.5cqw;font-weight:700;color:#2a1c06;background:linear-gradient(180deg,#F6E3A8,#C99A3E);border-radius:99px;padding:.2cqw 2cqw;letter-spacing:.1em}
 body.live .prize{font-family:var(--serif);font-weight:700;letter-spacing:.16em;color:transparent;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text}
 body.live .slot{font-family:var(--serif);font-weight:700;letter-spacing:.04em;color:#FBF6EA;text-shadow:0 2px 24px rgba(217,180,95,.35)}
 body.live .slot.win{text-shadow:0 0 32px rgba(246,227,168,.75),0 0 8px rgba(217,180,95,.6)}
@@ -234,21 +234,21 @@ body.live .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width
     <div class="pt">
       <div class="pt1">Legacy New York<span> ・ </span>第6回 NY交流会</div>
       <div class="pt3">大抽選会</div>
-      <div class="pt4">豪華景品が当たるチャンス</div>
+      
     </div>
-    <div class="pc" style="left:2.4%;top:17cqw;width:22.8%;height:26cqw">
+    <div class="pc" style="left:2.4%;top:14cqw;width:22.8%;height:23cqw">
       <div class="medal"><b>1</b><s>等</s></div>
       <div class="lgbox"><img class="lg" src="img/logo-yogibo.svg" alt="Yogibo"></div><div class="ptx"><div class="ps">ヨギボー</div><div class="pill">2名様</div></div>
     </div>
-    <div class="pc" style="left:26.8%;top:17cqw;width:22.8%;height:26cqw">
+    <div class="pc" style="left:26.8%;top:14cqw;width:22.8%;height:23cqw">
       <div class="medal"><b>2</b><s>等</s></div>
       <div class="lgbox"><img class="lg wide" src="img/logo-linc.png" alt="LINC ORIGINAL MAKERS"></div><div class="ptx"><div class="pill">3名様</div></div>
     </div>
-    <div class="pc" style="left:51.2%;top:17cqw;width:22.8%;height:26cqw">
+    <div class="pc" style="left:51.2%;top:14cqw;width:22.8%;height:23cqw">
       <div class="medal"><b>3</b><s>等</s></div>
       <div class="lgbox"><div class="lgrow"><img class="lg sq" src="img/logo-furoya.png" alt=""><span class="pn">Furoya</span></div></div><div class="ptx"><div class="ps">サウナ 無料招待</div><div class="pill">2名様</div></div>
     </div>
-    <div class="pc" style="left:75.6%;top:17cqw;width:22.8%;height:26cqw">
+    <div class="pc" style="left:75.6%;top:14cqw;width:22.8%;height:23cqw">
       <div class="medal"><b>4</b><s>等</s></div>
       <div class="lgbox"><img class="lg fut" src="img/logo-futago.png" alt="Izakaya Futago"></div><div class="ptx"><div class="ps off">30<small>%</small> OFF</div><div class="pill">3名様</div></div>
     </div>
@@ -280,7 +280,7 @@ body.live .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width
 </div>
 
 <script>
-window.LOTTERY_ENC = {"salt": "0sFeZkA5U/VBcdPoU/c0aQ==", "iv": "f2PgkkaFeDLqn4Nl", "iter": 600000, "data": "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"};
+window.LOTTERY_ENC = {"salt": "AX38HN9PHcbWYT5zB3slhQ==", "iv": "HT7ZEr3ahtB24wKr", "iter": 600000, "data": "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"};
 window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 Furoya サウナ無料招待 ×2\n2等 LINC ORIGINAL MAKERS ×3\n1等 Yogibo ×2";
 </script>
 <script>
@@ -425,7 +425,7 @@ window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 Furoya サウ�
   }
 
   // 「1等 Yogibo ×3」のように、先頭の「N等」でポスターの枠を光らせる
-  var HL = { 1: [2.4, 35.7, 22.8, 54.6], 2: [26.8, 35.7, 22.8, 54.6], 3: [51.2, 35.7, 22.8, 54.6], 4: [75.6, 35.7, 22.8, 54.6] };
+  var HL = { 1: [2.4, 35, 22.8, 57.5], 2: [26.8, 35, 22.8, 57.5], 3: [51.2, 35, 22.8, 57.5], 4: [75.6, 35, 22.8, 57.5] };
   function tierOf(name){
     var m = String(name).match(/^\s*([1-9１-９])\s*等/);
     return m ? parseInt(m[1].replace(/[１-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }), 10) : 0;
