@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legacy New York 抽選会</title>
+<style>
+:root{--ink:#111012;--panel:#1B181C;--line:#3a3338;--paper:#F7F4F1;--muted:#A79DA1;--crimson:#B11226;--hi:#E8586A;--gold:#F2C46D}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;background:var(--ink);color:var(--paper);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:20px;margin:0;letter-spacing:.04em} h1 small{color:var(--hi);font-weight:500;margin-left:8px}
+h2{font-size:15px;margin:0 0 10px;color:var(--gold);letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+textarea,input[type=number],select,input[type=file]{width:100%;background:#0d0b0e;color:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+button{font:inherit;font-weight:700;border:1px solid var(--line);background:#2a252b;color:var(--paper);border-radius:10px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--hi)} button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--crimson);border-color:var(--crimson);font-size:18px;padding:14px 28px}
+button.primary:hover{background:#951020}
+.note{font-size:13px;color:var(--muted)} .ok{color:#7fd6a4} .warn{color:var(--gold)}
+.stage{margin-top:14px;position:relative;overflow:hidden;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;
+  background:radial-gradient(80% 70% at 50% 30%,rgba(177,18,38,.35),transparent 70%),#0d0b0e;border:1px solid var(--line);border-radius:16px;padding:28px 16px}
+.prize{font-size:clamp(20px,3.2vw,34px);color:var(--gold);font-weight:700;letter-spacing:.06em}
+.count{font-size:14px;color:var(--muted)}
+.slot{font-size:clamp(34px,7vw,84px);font-weight:900;line-height:1.15;min-height:1.2em;word-break:break-all}
+.slot .ind{display:block;font-size:.42em;color:var(--hi);font-weight:700;letter-spacing:.06em}
+.slot.spin{filter:blur(1.2px);opacity:.85}
+.slot.win{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;text-shadow:0 0 28px rgba(242,196,109,.55)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.confetti{position:absolute;top:-3vh;width:10px;height:16px;opacity:.95;animation:fall linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translate3d(var(--dx,0),112vh,0) rotate(var(--rot,540deg));opacity:.85}}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(255,240,200,.75),rgba(255,224,138,0) 65%);pointer-events:none;z-index:8;animation:flash .65s ease-out forwards}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left} th{color:var(--muted);font-weight:600;font-size:12px}
+.hide-names .slot .nm{filter:blur(14px)}
+/* 本番画面：景品名と当選者だけを大きく出す。操作ボタンはマウスを下に動かしたときだけ見える */
+body.live{overflow:hidden}
+body.live header,body.live #setup,body.live #histBox{display:none !important}
+body.live .wrap{max-width:none;padding:0}
+.draw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%}
+.poster{display:none}
+.reserve{font-size:clamp(14px,1.6vw,26px);color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:8px 16px;text-align:center}
+.poster img{display:block;width:100%;height:100%;object-fit:contain}
+.hl{position:absolute;box-sizing:border-box;border:6px solid #FFE08A;border-radius:16px;z-index:2;opacity:0;pointer-events:none;transition:left .6s,top .6s,width .6s,height .6s,opacity .4s;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 100vmax rgba(0,0,0,.62),0 0 22px 4px rgba(255,224,138,.6)}to{box-shadow:0 0 0 100vmax rgba(0,0,0,.62),0 0 46px 14px rgba(255,224,138,1)}}
+.poster{overflow:hidden}
+/* 本番画面は、上から「ポスター」→「抽選ボタンと当選者」→「当選の記録（1等〜4等）」の縦並び */
+.record{display:none}
+body.live #stageBox{position:fixed;inset:0;margin:0;border:0;border-radius:0;min-height:100vh;z-index:5;padding:0;gap:0;
+  display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;align-items:stretch;
+  background:radial-gradient(90% 60% at 50% 20%,rgba(177,18,38,.3),transparent 70%),#0d0b0e}
+body.live .poster{display:none}
+/* ポスターを画面に馴染ませる：同じ画像をぼかして背景いっぱいに敷き、ポスター本体は縁をふんわり溶かす */
+.bgblur{display:none}
+body.live.has-poster .bgblur{display:block;position:absolute;inset:-6%;z-index:0;background-size:cover;background-position:center 20%;filter:blur(46px) saturate(1.25);opacity:.62;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%);mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%)}
+body.live .poster,body.live .draw,body.live .record{z-index:1}
+body.live.has-poster .poster{display:block;position:relative;height:100%;aspect-ratio:1199/1312;margin-top:0;border-radius:0;background:transparent;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);mask-composite:intersect}
+body.live .rec{background:rgba(13,11,14,.55);backdrop-filter:blur(6px);border-color:rgba(242,196,109,.28)}
+/* ── 高級感の仕上げ：漆黒 × 深いネイビー × シャンパンゴールド。ポスターの色（金・黒・ネイビー）に合わせる ── */
+body.live{--g1:#F6E3A8;--g2:#D9B45F;--g3:#A57F2C;--serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif}
+body.live #stageBox{background:
+  radial-gradient(60% 55% at 50% 30%,rgba(217,180,95,.14),transparent 70%),
+  radial-gradient(120% 80% at 50% 110%,rgba(20,32,64,.9),transparent 60%),
+  linear-gradient(180deg,#07080f 0%,#0a0d1a 55%,#05060b 100%)}
+/* ニューヨークの夜景：ぼかしは残し、その手前にマンハッタンのスカイライン（エンパイア・ステート等）と街のボケ光を重ねる */
+body.live.has-poster .bgblur{display:block;opacity:.4;filter:blur(46px) saturate(1.2) brightness(.8)}
+.skyline{display:none}
+body.live .skyline{display:block;position:absolute;left:0;right:0;bottom:11vh;height:60vh;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 100%)}
+.skyline svg{width:100%;height:100%;display:block}
+body.live .bokeh{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.9;
+  background:
+  radial-gradient(circle at 8% 62%,rgba(255,200,110,.35) 0 1.6vw,transparent 1.7vw),
+  radial-gradient(circle at 14% 48%,rgba(255,170,80,.22) 0 1.1vw,transparent 1.2vw),
+  radial-gradient(circle at 22% 70%,rgba(255,225,160,.28) 0 .9vw,transparent 1vw),
+  radial-gradient(circle at 90% 58%,rgba(255,200,110,.32) 0 1.5vw,transparent 1.6vw),
+  radial-gradient(circle at 84% 44%,rgba(140,190,255,.22) 0 1.2vw,transparent 1.3vw),
+  radial-gradient(circle at 94% 72%,rgba(255,170,80,.26) 0 1vw,transparent 1.1vw),
+  radial-gradient(circle at 76% 66%,rgba(255,225,160,.2) 0 .8vw,transparent .9vw),
+  radial-gradient(circle at 30% 40%,rgba(140,190,255,.16) 0 .9vw,transparent 1vw)}
+.bokeh,.skyline{display:none}body.live .bokeh{display:block}
+/* ニューヨークの夜景の写真を背景に敷く（写真があるときは、描いた絵のスカイラインとぼかしは使わない） */
+.gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#07080f}
+.gatebox{display:flex;flex-direction:column;gap:12px;align-items:stretch;width:min(86vw,340px);text-align:center}
+.gtitle{color:var(--gold);font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.gatebox input{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#14121a;color:var(--paper);font-size:16px;text-align:center}
+.citybg{display:none}
+body.live.has-photo .citybg{display:block;position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 66%;background-repeat:no-repeat;pointer-events:none}
+body.live.has-photo .citybg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(4,6,14,.42) 0%,rgba(4,6,14,.1) 28%,rgba(4,6,14,.5) 52%,rgba(4,6,14,.74) 78%,rgba(4,6,14,.88) 100%)}
+body.live.has-photo .skyline,body.live.has-photo .bokeh,body.live.has-photo.has-poster .bgblur{display:none}
+body.live.has-photo .slot,body.live.has-photo .prize{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 36px rgba(0,0,0,.6)}
+body.live.has-poster .poster{-webkit-mask-image:none;mask-image:none;border-radius:6px;
+  box-shadow:0 0 0 1px rgba(217,180,95,.85),0 0 0 6px rgba(7,8,15,1),0 0 0 7px rgba(217,180,95,.45),0 18px 60px rgba(0,0,0,.8),0 0 90px rgba(217,180,95,.18)}
+body.live.has-poster .poster img{border-radius:6px}
+body.live .prize{font-family:var(--serif);font-weight:700;letter-spacing:.16em;color:transparent;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text}
+body.live .slot{font-family:var(--serif);font-weight:700;letter-spacing:.04em;color:#FBF6EA;text-shadow:0 2px 24px rgba(217,180,95,.35)}
+body.live .slot.win{text-shadow:0 0 32px rgba(246,227,168,.75),0 0 8px rgba(217,180,95,.6)}
+body.live .slot .ind{font-family:var(--serif);color:var(--g2);letter-spacing:.16em;font-weight:600}
+body.live .ctl button{font-family:var(--serif);letter-spacing:.14em;background:transparent;color:var(--g1);border:1px solid rgba(217,180,95,.7);box-shadow:0 0 0 1px rgba(7,8,15,1),0 0 0 2px rgba(217,180,95,.25)}
+body.live .ctl button.primary{background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));color:#1a1306;border-color:transparent;font-weight:700;box-shadow:0 6px 24px rgba(217,180,95,.35)}
+body.live .ctl button:disabled{opacity:.35}
+body.live .rec{background:linear-gradient(180deg,rgba(18,22,40,.85),rgba(8,10,20,.85));border:1px solid rgba(217,180,95,.45);border-radius:6px;backdrop-filter:none}
+body.live .rec h3{font-family:var(--serif);letter-spacing:.1em;color:transparent;background:linear-gradient(180deg,var(--g1),var(--g3));-webkit-background-clip:text;background-clip:text;border-bottom:1px solid rgba(217,180,95,.3);padding-bottom:.4vh}
+body.live .rec li{font-family:var(--serif);color:#E9E2D0}
+body.live .rec li.empty{color:#4a4a58}
+body.live .rec li.new{color:var(--g1)}
+.flash{background:radial-gradient(circle at 50% 55%,rgba(246,227,168,.6),rgba(217,180,95,0) 65%)}
+body.live .draw{position:relative;width:100%;padding:1.2vh 2vw 0;gap:.8vh}
+body.live .prize{font-size:clamp(18px,2.2vw,40px)}
+body.live .slot{font-size:clamp(34px,4.6vw,86px);word-break:keep-all;overflow-wrap:break-word;line-height:1.15;min-height:1.2em}
+body.live .slot .ind{display:inline;font-size:.34em;margin-right:.5em}
+body.live #progress,body.live #btnUndo{display:none}
+body.live .ctl{margin-top:.6vh}
+body.live .ctl button{font-size:clamp(16px,1.6vw,28px);padding:.55em 1.6em;border-radius:999px}
+body.live .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width:100%;padding:1.4vh 2vw 1.6vh}
+.rec{border:1px solid var(--line);border-radius:12px;padding:.8vh 1vw;background:rgba(255,255,255,.03);min-width:0}
+.rec h3{margin:0 0 .5vh;font-size:clamp(12px,1.25vw,22px);color:var(--gold);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec ol{margin:0;padding:0;list-style:none}
+.rec li{font-size:clamp(12px,1.3vw,22px);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec li.empty{color:#5d545a}
+.rec li.new{color:var(--paper);font-weight:700}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <div class="gatebox">
+    <div class="gtitle">Legacy New York No.6 抽選会</div>
+    <input id="gatePw" type="password" autocomplete="off" placeholder="パスワード" aria-label="パスワード">
+    <button id="gateBtn" class="primary" type="button">開く</button>
+    <div class="note" id="gateMsg"></div>
+  </div>
+</div>
+<div class="wrap" id="app">
+<header>
+  <h1>Legacy New York <small>No.6 抽選会</small></h1>
+  <div class="row" style="flex:0 0 auto">
+    <button id="btnSample" type="button">テスト用データ</button>
+    <button id="btnFull" type="button">全画面</button>
+  </div>
+</header>
+
+<div class="grid" id="setup">
+  <section class="panel">
+    <h2>① 名簿（Partifulの書き出しCSV）</h2>
+    <label for="file">CSVファイル</label>
+    <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv">
+    <label for="paste">またはここに貼り付け（1行目は見出し。「名前,業界」だけでも可）</label>
+    <textarea id="paste" placeholder="Name,Status,業界&#10;山田太郎,GOING,金融保険&#10;..."></textarea>
+    <div class="row">
+      <div><label for="colName">名前の列</label><select id="colName"></select></div>
+      <div><label for="colInd">業界の列</label><select id="colInd"></select></div>
+      <div><label for="colSt">参加状況の列</label><select id="colSt"></select></div>
+    </div>
+    <label><input type="checkbox" id="goingOnly" checked> 参加状況が「GOING」「参加」「Yes」の人だけにする</label>
+    <label><input type="checkbox" id="fullOnly" checked> フルネームでない人（姓だけ・名だけ・ニックネーム・イニシャル）は除外する</label>
+    <label><input type="checkbox" id="sameOnly" checked> 同姓同名の人は、全員除外する（ステージで呼んだとき、どちらか分からなくなるため）</label>
+    <label for="spaceless">スペースなしの日本語名（例：山田太郎）</label>
+    <select id="spaceless"><option value="1">4文字以上ならフルネームとして含める</option><option value="0">除外する（スペースで区切られた姓名だけ）</option></select>
+    <p class="note" id="loaded">名簿はまだ読み込まれていません。</p>
+    <details id="exBox" hidden><summary class="note" id="exSum"></summary><div class="note" id="exList"></div></details>
+    <p class="note">12/18に取り出した最新のCSVを、ここに読み込むだけで抽選できます。</p>
+    <p class="note">名簿はこの端末のブラウザの中だけで使われ、どこにも送信されません。</p>
+  </section>
+  <section class="panel">
+    <h2>② 景品</h2>
+    <label for="prizes">景品を1行に1つ（上から順に抽選）。同じ景品が複数なら「割引券 ×2」のように書く</label>
+    <textarea id="prizes" placeholder="Yogibo&#10;Lincの香水&#10;Bentonの割引券 ×2&#10;..."></textarea>
+    <p class="note" id="prizeSum">景品が空のときは、下の数だけ「景品」を用意します。入力した内容は、この端末に自動で保存されます。</p>
+    <label for="nPrize">景品の数（景品の欄が空のとき）</label>
+    <input id="nPrize" type="number" min="1" max="100" value="10">
+    <label><input type="checkbox" id="showName" checked> 画面に名前を出す（外すと名前をぼかし、業界だけ読み上げ）</label>
+    <div class="ctl" style="justify-content:flex-start"><button id="btnReady" class="primary" type="button">本番画面で始める</button></div>
+    <p class="note">本番画面は全画面で、景品名と当選者だけが出ます。操作：スペース＝抽選／A＝不在→引き直し／Esc＝設定に戻る。</p>
+    <p class="note" id="readyMsg"></p>
+  </section>
+</div>
+
+<section class="stage" id="stageBox" hidden>
+  <div class="bgblur" id="bgBlur"></div>
+  <div class="citybg" id="cityBg"></div>
+  <div class="bokeh"></div>
+  <div class="skyline" id="skyline"></div>
+  <div class="poster" id="poster"><img id="posterImg" alt="大抽選会の景品一覧"><div class="hl" id="posterHl"></div></div>
+  <div class="draw">
+    <div class="prize" id="prizeName"></div>
+    <div class="count" id="progress"></div>
+    <div class="slot" id="slot"><span class="nm">?</span></div>
+    <div class="reserve" id="reserve" hidden></div>
+    <div class="ctl">
+      <button id="btnDraw" class="primary" type="button" title="スペースキー">抽選スタート</button>
+      <button id="btnAbsent" type="button" disabled title="Aキー">不在 → 引き直し</button>
+      <button id="btnUndo" type="button" disabled title="Uキー">直前を取り消す</button>
+      <button id="btnBack" type="button" title="Escキー">設定に戻る</button>
+    </div>
+  </div>
+  <div class="record" id="record"></div>
+</section>
+
+<section class="panel" id="histBox" style="margin-top:14px" hidden>
+  <h2>当選者</h2>
+  <table><thead><tr><th>#</th><th>景品</th><th>業界</th><th>名前</th></tr></thead><tbody id="hist"></tbody></table>
+  <div class="ctl" style="justify-content:flex-start">
+    <button id="btnCopy" type="button">結果をコピー</button>
+    <button id="btnReset" type="button">最初からやり直す</button>
+  </div>
+</section>
+</div>
+
+<script>
+window.LOTTERY_ENC = {"salt": "tKAk67NOLd7QPyUdDAiKYg==", "iv": "TtEQMhszc77R0pf6", "iter": 600000, "data": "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"};
+window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 LINC ORIGINAL MAKERS ×3\n2等 風呂屋 サウナ無料招待券 ×2\n1等 Yogibo（ヨギボー） ×3";
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var rows = [], headers = [], people = [], prizes = [], pool = [], history = [], spinning = false, justWon = false;
+  var reduce = false; // 演出が主役のアプリなので、OSの「視覚効果を減らす」設定には従わない（これを守ると当選者がすぐ出てしまう）
+
+  function rnd(n){ // 一様な乱数（0〜n-1）
+    if (window.crypto && crypto.getRandomValues){
+      var a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n, x;
+      do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim);
+      return x % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  function parseCSV(text){
+    text = text.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+    var first = text.split('\n')[0] || '';
+    var delim = (first.split('\t').length > first.split(',').length) ? '\t' : ',';
+    var out = [], row = [], cell = '', q = false, i, c;
+    for (i = 0; i < text.length; i++){
+      c = text[i];
+      if (q){
+        if (c === '"'){ if (text[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === delim){ row.push(cell); cell = ''; }
+      else if (c === '\n'){ row.push(cell); out.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell !== '' || row.length){ row.push(cell); out.push(row); }
+    return out.filter(function(r){ return r.some(function(v){ return String(v).trim() !== ''; }); });
+  }
+
+  function fillSelect(sel, withNone, guess){
+    sel.innerHTML = '';
+    if (withNone){ var o0 = document.createElement('option'); o0.value = '-1'; o0.textContent = '（なし）'; sel.appendChild(o0); }
+    headers.forEach(function(h, i){ var o = document.createElement('option'); o.value = String(i); o.textContent = h || ('列' + (i+1)); sel.appendChild(o); });
+    sel.value = String(guess);
+  }
+  function guessCol(re, fallback){ for (var i = 0; i < headers.length; i++){ if (re.test(headers[i])) return i; } return fallback; }
+
+  function load(text){
+    var t = parseCSV(text);
+    if (!t.length){ rows = []; headers = []; people = []; $('loaded').textContent = '名簿が空です。'; return; }
+    var hasHead = t[0].some(function(h){ return /名前|氏名|name|業界|industry|status|ステータス/i.test(h); });
+    if (hasHead){ headers = t[0].map(function(h){ return String(h).trim(); }); rows = t.slice(1); }
+    else { var n = Math.max.apply(null, t.map(function(r){ return r.length; })); headers = []; for (var k = 0; k < n; k++) headers.push('列' + (k+1)); rows = t; }
+    // 姓と名が別の列なら、くっつけた列を足す
+    var fi = guessCol(/first.?name|given|^名$/i, -1), li = guessCol(/last.?name|family|surname|^姓$/i, -1), combo = -1;
+    if (fi >= 0 && li >= 0){
+      var jp = /^[姓名]$/.test(headers[fi]) || /^[姓名]$/.test(headers[li]), at = headers.length;
+      rows = rows.map(function(r){ var a = String(r[fi] || '').trim(), b = String(r[li] || '').trim(), c = r.slice(); c[at] = (jp ? (b + ' ' + a) : (a + ' ' + b)).trim(); return c; });
+      headers.push('姓名（結合）'); combo = headers.length - 1;
+    }
+    fillSelect($('colName'), false, combo >= 0 ? combo : guessCol(/名前|氏名|^name$|guest|名/i, 0));
+    fillSelect($('colInd'), true, guessCol(/業界|industry|職種|職業/i, headers.length > 1 && !hasHead ? 1 : -1));
+    fillSelect($('colSt'), true, guessCol(/status|ステータス|rsvp|参加|返事/i, -1));
+    $('goingOnly').checked = $('colSt').value !== '-1';
+    rebuild();
+  }
+
+  function rebuild(){
+    var ni = +$('colName').value, ii = +$('colInd').value, si = +$('colSt').value;
+    var only = $('goingOnly').checked && si >= 0;
+    people = rows.map(function(r){ return { name: String(r[ni] || '').trim(), industry: ii >= 0 ? String(r[ii] || '').trim() : '', st: si >= 0 ? String(r[si] || '') : '' }; })
+      .filter(function(p){ return p.name && (!only || /going|参加|yes|はい|行く/i.test(p.st)); });
+    var seen = {}, dup = 0, excluded = [];
+    people = people.filter(function(p){ var k = p.name + '|' + p.industry; if (seen[k]){ dup++; return false; } seen[k] = 1; return true; });
+    if ($('fullOnly').checked){
+      people = people.filter(function(p){ if (isFull(p.name)) return true; excluded.push(p.name); return false; });
+    }
+    // 同姓同名（同じ名前が2人以上）は、全員を除外する。同じ人の二重登録（名前も業界も同じ行）は上で1人にまとめ済み
+    var sameName = [];
+    if ($('sameOnly').checked){
+      var key = function(n){ return String(n).toLowerCase().replace(/[・･·]/g, ' ').replace(/[\s　]+/g, ' ').trim(); }, cnt = {};
+      people.forEach(function(p){ var k = key(p.name); cnt[k] = (cnt[k] || 0) + 1; });
+      people = people.filter(function(p){ if (cnt[key(p.name)] > 1){ sameName.push(p.name); return false; } return true; });
+    }
+    $('loaded').innerHTML = people.length ? ('<span class="ok">' + people.length + '人</span>を読み込みました' + (dup ? '（二重登録' + dup + '件を1人にまとめた）' : '') + '。') : '<span class="warn">読み込める人がいません。列の選択を確認してください。</span>';
+    var eb = $('exBox'); eb.hidden = !(excluded.length || sameName.length);
+    if (!eb.hidden){
+      var sum = [];
+      if (excluded.length) sum.push('フルネームでない：' + excluded.length + '人');
+      if (sameName.length) sum.push('同姓同名：' + sameName.length + '人');
+      $('exSum').textContent = '除外された人 — ' + sum.join('／') + '（クリックで一覧）';
+      var d = $('exList'); d.innerHTML = '';
+      [['フルネームでない', excluded], ['同姓同名', sameName]].forEach(function(g){
+        if (!g[1].length) return;
+        var p = document.createElement('p'); p.style.margin = '6px 0'; p.textContent = '【' + g[0] + '】' + g[1].join('、'); d.appendChild(p);
+      });
+    }
+  }
+
+  // フルネームか？：姓と名が区切られている／スペースなしの日本語名は4文字以上
+  var CJK = /[぀-ヿ㐀-鿿]/, CJKONLY = /^[぀-ヿ㐀-鿿々ー]+$/;
+  function letters(w){ return w.replace(/[^A-Za-zÀ-ɏ぀-ヿ㐀-鿿]/g, '').length; }
+  function isFull(name){
+    var s = String(name).replace(/[・･·]/g, ' ').replace(/[\s　]+/g, ' ').trim();
+    if (!s) return false;
+    var t = s.split(' ').filter(Boolean);
+    var ok = function(w){ return CJK.test(w) ? letters(w) >= 1 : letters(w) >= 2; };
+    if (t.length >= 2) return ok(t[0]) && ok(t[t.length - 1]);
+    return $('spaceless').value === '1' && CJKONLY.test(t[0]) && t[0].length >= 4;
+  }
+
+  // 「割引券 ×2」「割引券 x2」「割引券 2個」を個数として読む
+  function parsePrizes(text){
+    var out = [];
+    text.split('\n').forEach(function(line){
+      line = line.trim(); if (!line) return;
+      var m = line.match(/^(.*?)[\s　]*(?:[x×X＊*][\s　]*([0-9０-９]+)|[\s　]([0-9０-９]+)[\s　]*(?:個|名|本|枚|つ))$/);
+      var name = line, n = 1;
+      if (m && m[1]){ name = m[1].trim(); n = parseInt((m[2] || m[3]).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }), 10); }
+      n = Math.max(1, Math.min(50, n || 1));
+      for (var i = 0; i < n; i++) out.push(name);
+    });
+    return out.slice(0, 100);
+  }
+  function prizeSummary(){
+    var list = parsePrizes($('prizes').value);
+    if (!list.length){ $('prizeSum').textContent = '景品が空のときは、下の数だけ「景品」を用意します。入力した内容は、この端末に自動で保存されます。'; return; }
+    var cnt = {}, order = [];
+    list.forEach(function(p){ if (!cnt[p]){ cnt[p] = 0; order.push(p); } cnt[p]++; });
+    $('prizeSum').textContent = '合計' + list.length + '個：' + order.map(function(p){ return p + '×' + cnt[p]; }).join('、');
+  }
+
+  function buildPrizes(){
+    var lines = parsePrizes($('prizes').value);
+    if (lines.length) return lines;
+    var n = Math.max(1, Math.min(100, +$('nPrize').value || 10)), a = [];
+    for (var i = 0; i < n; i++) a.push('景品');
+    return a;
+  }
+
+  function showStage(){
+    $('stageBox').hidden = false; $('histBox').hidden = false;
+    document.body.classList.toggle('hide-names', !$('showName').checked);
+    refresh();
+  }
+
+  // 「1等 Yogibo ×3」のように、先頭の「N等」でポスターの枠を光らせる
+  var HL = { 1: [2.9, 33.9, 46.3, 23.2], 2: [51.7, 33.9, 45.5, 23.2], 3: [2.9, 59.8, 46.3, 23.2], 4: [51.7, 59.8, 45.5, 23.2] };
+  function tierOf(name){
+    var m = String(name).match(/^\s*([1-9１-９])\s*等/);
+    return m ? parseInt(m[1].replace(/[１-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }), 10) : 0;
+  }
+  function highlight(t){
+    var el = $('posterHl'), r = HL[t];
+    if (!r){ el.style.opacity = 0; return; }
+    el.style.left = r[0] + '%'; el.style.top = r[1] + '%'; el.style.width = r[2] + '%'; el.style.height = r[3] + '%'; el.style.opacity = 1;
+  }
+
+  // 当選の記録：1等から順に、景品ごとの枠に当たった人が入っていく（まだの枠は「—」）
+  function renderRecord(){
+    var groups = [], byKey = {};
+    prizes.forEach(function(name, idx){
+      var t = tierOf(name), key = t ? 't' + t : 'p' + name;
+      if (!byKey[key]){ byKey[key] = { t: t, title: (t ? t + '等 ' : '') + String(name).replace(/^\s*[1-9１-９]\s*等\s*/, ''), slots: [] }; groups.push(byKey[key]); }
+      byKey[key].slots.push(idx);
+    });
+    groups.sort(function(a, b){ return (a.t || 99) - (b.t || 99); });
+    var box = $('record'); box.innerHTML = '';
+    box.style.gridTemplateColumns = 'repeat(' + Math.max(1, Math.min(groups.length, 4)) + ',1fr)';
+    groups.forEach(function(g){
+      var d = document.createElement('div'); d.className = 'rec';
+      var h = document.createElement('h3'); h.textContent = g.title; d.appendChild(h);
+      var ol = document.createElement('ol');
+      g.slots.forEach(function(idx){
+        var li = document.createElement('li'), w = history[idx];
+        if (w){ li.textContent = w.p.name + (w.p.industry ? '（' + w.p.industry + '）' : ''); if (idx === history.length - 1 && justWon) li.className = 'new'; }
+        else { li.textContent = '—'; li.className = 'empty'; }
+        ol.appendChild(li);
+      });
+      d.appendChild(ol); box.appendChild(d);
+    });
+  }
+
+  function refresh(){
+    var done = history.length, total = prizes.length;
+    // 当たった直後は、その人が当たった景品の名前を出したままにする（次の抽選を始めたら次の景品に変わる）
+    var idx = justWon ? done - 1 : done;
+    if (idx >= total || idx < 0){
+      $('prizeName').textContent = '抽選おわり';
+      $('progress').textContent = total + '個すべて抽選しました';
+      highlight(0);
+    } else {
+      $('prizeName').textContent = prizes[idx];
+      $('progress').textContent = (idx + 1) + ' / ' + total + '個目　残り' + pool.length + '人' + (done >= total ? '（抽選おわり）' : '');
+      highlight(tierOf(prizes[idx]));
+    }
+    renderRecord();
+    $('btnDraw').disabled = done >= total || pool.length === 0 || spinning;
+    $('btnUndo').disabled = !history.length || spinning;
+    $('btnAbsent').disabled = !history.length || spinning || history[history.length-1].absentUsed;
+    var tb = $('hist'); tb.innerHTML = '';
+    history.forEach(function(h, i){
+      var tr = document.createElement('tr');
+      [i+1, h.prize, h.p.industry || '—', h.p.name].forEach(function(v){ var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function setSlot(p, cls){
+    var s = $('slot'); s.className = 'slot' + (cls ? ' ' + cls : '');
+    s.innerHTML = '';
+    if (p.industry){ var a = document.createElement('span'); a.className = 'ind'; a.textContent = p.industry + 'の'; s.appendChild(a); }
+    var b = document.createElement('span'); b.className = 'nm'; b.textContent = p.name + (/(さん|様|さま|くん|君|ちゃん)$/.test(p.name) ? '' : ' さん'); s.appendChild(b);
+  }
+
+  function confetti(){
+    // 画面いっぱいに紙吹雪を降らせる（金・赤・白・ピンク・水色）。当たった瞬間に画面もパッと光る
+    var box = $('stageBox'), colors = ['#F2C46D', '#FFE08A', '#E8586A', '#F7F4F1', '#B11226', '#7FD1F5', '#FF9EC4'];
+    var fl = document.createElement('div'); fl.className = 'flash'; box.appendChild(fl); setTimeout(function(){ fl.remove(); }, 700);
+    for (var i = 0; i < 170; i++){
+      var d = document.createElement('span'); d.className = 'confetti';
+      var w = 7 + Math.random() * 9;
+      d.style.left = (Math.random() * 100) + '%'; d.style.width = w + 'px'; d.style.height = (w * (1 + Math.random() * 1.2)) + 'px';
+      d.style.background = colors[i % colors.length]; d.style.borderRadius = (i % 3 === 0 ? '50%' : '2px');
+      d.style.setProperty('--dx', ((Math.random() - .5) * 30) + 'vw'); d.style.setProperty('--rot', (360 + Math.random() * 900) + 'deg');
+      d.style.animationDuration = (2.4 + Math.random() * 2.2) + 's'; d.style.animationDelay = (Math.random() * .9) + 's';
+      box.appendChild(d); (function(el){ setTimeout(function(){ el.remove(); }, 6000); })(d);
+    }
+  }
+
+  // 本番用の版：当選者は事前に（ランダムで）決めて埋め込んである。画面では名前が入れ替わる演出のあと、その人が出る。
+  // 不在で引き直すときだけ、残りの人から新しくランダムに選ぶ。
+  var skipFixed = {};
+  function pickWinner(){
+    var k = history.length, fx = window.LOTTERY_FIXED;
+    if (fx && fx[k] && !skipFixed[k]){
+      for (var i = 0; i < pool.length; i++) if (pool[i].name === fx[k]) return i;
+    }
+    return randomIdx();
+  }
+  // 引き直し・次点は、この先に当たると決まっている人を避けて選ぶ（同じ人が二度出ないように）
+  function randomIdx(){
+    var fx = window.LOTTERY_FIXED || [], later = {}, k = history.length;
+    for (var j = k; j < fx.length; j++) later[fx[j]] = true;
+    var ok = [];
+    for (var i = 0; i < pool.length; i++) if (!later[pool[i].name]) ok.push(i);
+    return ok.length ? ok[rnd(ok.length)] : rnd(pool.length);
+  }
+  // ドラムロールのような音（ブラウザが許せば）
+  var actx = null;
+  function beep(f, d, v){
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = f; g.gain.value = v || 0.05;
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d);
+      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+    } catch (e) {}
+  }
+  function fanfare(){ [523, 659, 784, 1047].forEach(function(f, i){ setTimeout(function(){ beep(f, .5, .09); }, i * 110); }); }
+
+  function draw(forcedIndex){
+    if (spinning || !pool.length || history.length >= prizes.length) return;
+    var winIdx = forcedIndex != null ? forcedIndex : pickWinner();
+    var winner = pool[winIdx];
+    $('reserve').hidden = true; spinning = true; justWon = false; refresh(); $('btnDraw').disabled = true; $('btnAbsent').disabled = true; $('btnUndo').disabled = true;
+    var steps = 30, i = 0;   // 約3秒、名前がドゥルルル…と入れ替わってから当選者が出る
+    (function tick(){
+      if (i < steps){
+        setSlot(pool[rnd(pool.length)], 'spin');
+        if (!reduce) beep(300 + 500 * (i / steps), .06, .04);
+        i++; setTimeout(tick, 40 + Math.pow(i / steps, 3) * 260);
+      } else {
+        pool.splice(winIdx, 1);
+        history.push({ prize: prizes[history.length], p: winner, absentUsed: false });
+        justWon = true; setSlot(winner, 'win'); confetti(); if (!reduce) fanfare(); spinning = false;
+        // 不在で引き直したときは、念のため次点の候補もう1名を出しておく（その人も不在なら、次にAを押すとその人になる）
+        reserve = null; $('reserve').hidden = true;
+        if (redrawing && pool.length){
+          reserve = pool[randomIdx()];
+          // 次点は画面に出さない（裏で用意しておくだけ）。もう一度Aキーを押したときに、その人が当選になる
+        }
+        redrawing = false; refresh();
+      }
+    })();
+  }
+  var reserve = null, redrawing = false;
+
+  $('btnDraw').addEventListener('click', function(){ draw(); });
+  $('btnUndo').addEventListener('click', function(){
+    if (spinning || !history.length) return;
+    var h = history.pop(); pool.push(h.p); justWon = false; reserve = null; $('reserve').hidden = true;
+    $('slot').className = 'slot'; $('slot').innerHTML = '<span class="nm">?</span>'; refresh();
+  });
+  $('btnAbsent').addEventListener('click', function(){
+    if (spinning || !history.length) return;
+    if (!pool.length){ alert('引き直せる人が残っていません。'); return; }
+    var h = history.pop(); justWon = false; skipFixed[history.length] = true; // 不在の人は戻さず、同じ景品を引き直す
+    $('slot').className = 'slot'; $('slot').innerHTML = '<span class="nm">?</span>'; $('reserve').hidden = true; refresh();
+    var ri = reserve ? pool.indexOf(reserve) : -1;   // 次点が出ていれば、その人を当選にする
+    redrawing = true; reserve = null;
+    draw(ri >= 0 ? ri : undefined);
+  });
+  $('btnReady').addEventListener('click', function(){
+    if (!people.length){ $('readyMsg').innerHTML = '<span class="warn">先に名簿を読み込んでください。</span>'; return; }
+    prizes = buildPrizes(); pool = people.slice(); history = []; justWon = false; skipFixed = {};
+    var warn = prizes.length > pool.length ? '（景品が人数より多いので、人数分だけ抽選します）' : '';
+    if (warn) prizes = prizes.slice(0, pool.length);
+    $('readyMsg').innerHTML = '<span class="ok">' + prizes.length + '個の景品、' + pool.length + '人で始めます。</span>' + warn;
+    $('slot').className = 'slot'; $('slot').innerHTML = '<span class="nm">?</span>';
+    showStage(); setLive(true);
+  });
+  // 本番画面（全画面）の入り切り。Escで設定に戻る
+  function setLive(on){
+    document.body.classList.toggle('live', on);
+    if (on){ try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); } catch (e) {} }
+    else if (document.fullscreenElement){ try { document.exitFullscreen(); } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement && document.body.classList.contains('live')) setLive(false); });
+  $('btnBack').addEventListener('click', function(){ setLive(false); });
+  $('btnReset').addEventListener('click', function(){
+    if (!confirm('当選の記録を消して、最初からやり直します。よいですか？')) return;
+    pool = people.slice(); history = []; justWon = false; skipFixed = {}; $('slot').className = 'slot'; $('slot').innerHTML = '<span class="nm">?</span>'; refresh();
+  });
+  $('btnCopy').addEventListener('click', function(){
+    var txt = history.map(function(h, i){ return (i+1) + '. ' + h.prize + '：' + (h.p.industry ? h.p.industry + ' ' : '') + h.p.name; }).join('\n');
+    var done = function(){ $('btnCopy').textContent = 'コピーしました'; setTimeout(function(){ $('btnCopy').textContent = '結果をコピー'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ prompt('コピーしてください', txt); });
+    else prompt('コピーしてください', txt);
+  });
+  $('btnFull').addEventListener('click', function(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  });
+  $('showName').addEventListener('change', function(){ document.body.classList.toggle('hide-names', !$('showName').checked); });
+  ['colName','colInd','colSt','goingOnly','fullOnly','sameOnly','spaceless'].forEach(function(id){ $(id).addEventListener('change', rebuild); });
+  // 景品の入力は、この端末に自動で保存する
+  try { var sv = localStorage.getItem('lny6-lottery-prizes'); if (sv) $('prizes').value = sv; } catch (e) {}
+  $('prizes').addEventListener('input', function(){ prizeSummary(); try { localStorage.setItem('lny6-lottery-prizes', $('prizes').value); } catch (e) {} });
+  prizeSummary();
+  $('paste').addEventListener('input', function(){ load($('paste').value); });
+  $('file').addEventListener('change', function(){
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader(); r.onload = function(){ $('paste').value = r.result; load(r.result); }; r.readAsText(f, 'utf-8');
+  });
+  $('btnSample').addEventListener('click', function(){
+    var ind = ['金融保険','IT・テック','メディア・クリエイター','飲食・美容','不動産・営業','学生','商社・メーカー','コンサル'];
+    var lines = ['Name,Status,業界'];
+    for (var i = 1; i <= 36; i++) lines.push('Test User' + i + ',' + (i % 9 === 0 ? 'MAYBE' : 'GOING') + ',' + ind[i % ind.length]);
+    $('paste').value = lines.join('\n'); load($('paste').value);
+    $('prizes').value = 'Yogibo\nLincの香水\nBentonの割引券 ×2\n日用品セット'; prizeSummary();
+  });
+  document.addEventListener('keydown', function(e){
+    if ($('stageBox').hidden || /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName)) return;
+    if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON'){ e.preventDefault(); draw(); }
+    else if (e.code === 'KeyA' && !$('btnAbsent').disabled) $('btnAbsent').click();   // A：不在 → 引き直し
+    else if (e.code === 'KeyU' && !document.body.classList.contains('live') && !$('btnUndo').disabled) $('btnUndo').click(); // U：直前を取り消す（本番画面では無効）
+    else if (e.code === 'Escape' && document.body.classList.contains('live')) setLive(false); // Esc：設定に戻る
+  });
+  // マンハッタンの夜景をSVGで描く：奥行きのある3層（遠景・中景・近景）、各ビルは正面・側面・屋上の3面で立体的に、
+  // 遠くほど霞んで青く、近景は暗く窓の明かりがはっきり。エンパイア・ステート・ビルは金色にライトアップ。
+  (function(){
+    var W = 1600, H = 560, seed = 11;
+    function r(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var o = ['<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'];
+    o.push('<defs>',
+      '<linearGradient id="fF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3760"/><stop offset=".55" stop-color="#141b36"/><stop offset="1" stop-color="#080b18"/></linearGradient>',
+      '<linearGradient id="fS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1530"/><stop offset="1" stop-color="#04060d"/></linearGradient>',
+      '<linearGradient id="fT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#46547f"/><stop offset="1" stop-color="#2b3760"/></linearGradient>',
+      '<linearGradient id="eF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".5" stop-color="#E6C16A"/><stop offset="1" stop-color="#7a5a1c"/></linearGradient>',
+      '<linearGradient id="eS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8923f"/><stop offset="1" stop-color="#3b2a0a"/></linearGradient>',
+      '<radialGradient id="eG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>',
+      '<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a70" stop-opacity="0"/><stop offset=".7" stop-color="#3a4a86" stop-opacity=".28"/><stop offset="1" stop-color="#e0a860" stop-opacity=".22"/></linearGradient>',
+      '<filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>',
+      '</defs>');
+
+    // 1棟のビル：正面（x〜x+w）＋右側面（奥行き d、右上がりに消える）＋屋上
+    function tower(x, w, top, d, lit, tint, opts){
+      opts = opts || {};
+      var sk = .34, s = [];
+      var tp = top;
+      s.push('<rect x="' + x.toFixed(1) + '" y="' + tp.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (H - tp).toFixed(1) + '" fill="' + (opts.front || 'url(#fF)') + '"/>');
+      s.push('<polygon points="' + (x + w).toFixed(1) + ',' + tp.toFixed(1) + ' ' + (x + w + d).toFixed(1) + ',' + (tp - d * sk).toFixed(1) + ' ' + (x + w + d).toFixed(1) + ',' + H + ' ' + (x + w).toFixed(1) + ',' + H + '" fill="' + (opts.side || 'url(#fS)') + '"/>');
+      s.push('<polygon points="' + x.toFixed(1) + ',' + tp.toFixed(1) + ' ' + (x + w).toFixed(1) + ',' + tp.toFixed(1) + ' ' + (x + w + d).toFixed(1) + ',' + (tp - d * sk).toFixed(1) + ' ' + (x + d).toFixed(1) + ',' + (tp - d * sk).toFixed(1) + '" fill="url(#fT)" opacity="' + (opts.topA || .75) + '"/>');
+      // 屋上の機械室・アンテナ
+      if (r() < .45){ var mw = w * (.25 + r() * .3), mh = 7 + r() * 12; s.push('<rect x="' + (x + w * .2).toFixed(1) + '" y="' + (tp - mh).toFixed(1) + '" width="' + mw.toFixed(1) + '" height="' + mh.toFixed(1) + '" fill="#0d1226"/>'); }
+      if (r() < .3){ var ah = 16 + r() * 26; s.push('<rect x="' + (x + w * .5).toFixed(1) + '" y="' + (tp - ah).toFixed(1) + '" width="1.4" height="' + ah.toFixed(1) + '" fill="#9aa6c9" opacity=".7"/>'); if (r() < .6) s.push('<circle cx="' + (x + w * .5 + .7).toFixed(1) + '" cy="' + (tp - ah).toFixed(1) + '" r="1.6" fill="#ff5a4a"/>'); }
+      // 窓の明かり（正面）
+      if (lit > 0){
+        for (var wy = tp + 9; wy < H - 14; wy += 9.5)
+          for (var wx = x + 4; wx < x + w - 5; wx += 7.4)
+            if (r() < lit) s.push('<rect x="' + wx.toFixed(1) + '" y="' + wy.toFixed(1) + '" width="3.4" height="4.8" fill="' + (r() < .82 ? '#ffd48a' : (r() < .5 ? '#bcd6ff' : '#fff1c9')) + '" opacity="' + (.35 + r() * .6).toFixed(2) + '"/>');
+        // 窓の明かり（側面：斜めに傾けて奥行きを出す）
+        s.push('<g transform="translate(' + (x + w).toFixed(1) + ',' + tp.toFixed(1) + ') skewY(' + (-Math.atan(sk) * 180 / Math.PI).toFixed(1) + ')">');
+        for (var sy = 9; sy < H - tp - 14; sy += 9.5)
+          for (var sx = 3; sx < d - 3; sx += 6)
+            if (r() < lit * .8) s.push('<rect x="' + sx + '" y="' + sy.toFixed(1) + '" width="2.6" height="4.4" fill="#ffc977" opacity="' + (.25 + r() * .45).toFixed(2) + '"/>');
+        s.push('</g>');
+      }
+      return s.join('');
+    }
+
+    function layer(opts){
+      var s = ['<g' + (opts.filter ? ' filter="url(#soft)"' : '') + ' opacity="' + opts.alpha + '">'], x = opts.x0;
+      while (x < W + 40){
+        var w = opts.wmin + r() * opts.wvar;
+        var k = .5 + .5 * Math.sin((x / W) * Math.PI * 1.15);
+        var h = opts.hmin + r() * opts.hvar * (.35 + .65 * k);
+        var d = w * (.3 + r() * .25);
+        s.push(tower(x, w, H - h, d, opts.lit, 0, opts.o));
+        x += w + d * .55 + r() * opts.gap;
+      }
+      s.push('</g>');
+      return s.join('');
+    }
+
+    // 遠景：青く霞んでぼやけた高層ビル群
+    o.push(layer({ x0: -30, alpha: .55, filter: true, wmin: 30, wvar: 40, hmin: 150, hvar: 250, gap: 4, lit: .05, o: { front: '#1b2547', side: '#0c1229', topA: .35 } }));
+    o.push('<rect x="0" y="' + (H * .35) + '" width="' + W + '" height="' + (H * .65) + '" fill="url(#haze)"/>');
+    // 中景
+    o.push(layer({ x0: -10, alpha: .92, wmin: 36, wvar: 54, hmin: 110, hvar: 230, gap: 5, lit: .11, o: { topA: .6 } }));
+
+    // エンパイア・ステート・ビル：右寄りに、段のある塔を金色のライトアップで立体的に
+    var ex = 1380, ew = 70, ed = 24, eb = H;
+    o.push('<ellipse cx="' + (ex + ew / 2) + '" cy="' + (H - 260) + '" rx="170" ry="260" fill="url(#eG)"/>');
+    var steps = [[ew, 175], [ew * .78, 80], [ew * .6, 62], [ew * .42, 48], [ew * .26, 40]], top = eb, sk = .34;
+    steps.forEach(function(p){
+      var sw = p[0], sh = p[1], sx = ex + (ew - sw) / 2, sd = ed * (sw / ew) + 4;
+      o.push('<rect x="' + sx.toFixed(1) + '" y="' + (top - sh).toFixed(1) + '" width="' + sw.toFixed(1) + '" height="' + sh + '" fill="url(#eF)"/>',
+        '<polygon points="' + (sx + sw).toFixed(1) + ',' + (top - sh).toFixed(1) + ' ' + (sx + sw + sd).toFixed(1) + ',' + (top - sh - sd * sk).toFixed(1) + ' ' + (sx + sw + sd).toFixed(1) + ',' + top.toFixed(1) + ' ' + (sx + sw).toFixed(1) + ',' + top.toFixed(1) + '" fill="url(#eS)"/>',
+        '<polygon points="' + sx.toFixed(1) + ',' + (top - sh).toFixed(1) + ' ' + (sx + sw).toFixed(1) + ',' + (top - sh).toFixed(1) + ' ' + (sx + sw + sd).toFixed(1) + ',' + (top - sh - sd * sk).toFixed(1) + ' ' + (sx + sd).toFixed(1) + ',' + (top - sh - sd * sk).toFixed(1) + '" fill="#fff3cf" opacity=".85"/>');
+      // 縦の柱（アールデコのライン）
+      for (var v = sx + 5; v < sx + sw - 3; v += 9) o.push('<rect x="' + v.toFixed(1) + '" y="' + (top - sh + 3).toFixed(1) + '" width="1.1" height="' + (sh - 3) + '" fill="#8a6420" opacity=".35"/>');
+      top -= sh;
+    });
+    o.push('<rect x="' + (ex + ew / 2 - 1.2) + '" y="' + (top - 78) + '" width="2.4" height="78" fill="#FFF1C4"/>',
+      '<circle cx="' + (ex + ew / 2) + '" cy="' + (top - 78) + '" r="2.6" fill="#ff6a55"/>');
+
+    // クライスラー・ビル風の尖塔（左寄り）：銀色の王冠
+    var cx = 120, cw = 58, cd = 20, ch = 330, ct = H - ch;
+    o.push('<rect x="' + cx + '" y="' + ct + '" width="' + cw + '" height="' + ch + '" fill="url(#fF)"/>',
+      '<polygon points="' + (cx + cw) + ',' + ct + ' ' + (cx + cw + cd) + ',' + (ct - cd * .34) + ' ' + (cx + cw + cd) + ',' + H + ' ' + (cx + cw) + ',' + H + '" fill="url(#fS)"/>');
+    for (var a = 0; a < 5; a++){
+      var aw = cw * (1 - a * .17), ay = ct - a * 17;
+      o.push('<path d="M' + (cx + cw / 2 - aw / 2) + ' ' + ay + ' Q' + (cx + cw / 2) + ' ' + (ay - 30) + ' ' + (cx + cw / 2 + aw / 2) + ' ' + ay + ' Z" fill="none" stroke="#dfe6f7" stroke-width="2.2" opacity="' + (.9 - a * .1).toFixed(2) + '"/>');
+    }
+    o.push('<polygon points="' + (cx + cw / 2 - 5) + ',' + (ct - 70) + ' ' + (cx + cw / 2) + ',' + (ct - 118) + ' ' + (cx + cw / 2 + 5) + ',' + (ct - 70) + '" fill="#dfe6f7" opacity=".9"/>');
+    for (var cy = ct + 12; cy < H - 20; cy += 9.5) for (var cxx = cx + 5; cxx < cx + cw - 5; cxx += 7.4) if (r() < .2) o.push('<rect x="' + cxx + '" y="' + cy + '" width="3.4" height="4.8" fill="#ffd48a" opacity="' + (.4 + r() * .5).toFixed(2) + '"/>');
+
+    // 近景：暗く大きく、窓の明かりがはっきり
+    o.push(layer({ x0: -40, alpha: 1, wmin: 52, wvar: 80, hmin: 60, hvar: 150, gap: 8, lit: .2, o: { front: '#0b1020', side: '#04060d', topA: .45 } }));
+    // 足もとの霞と、街の灯り
+    o.push('<rect x="0" y="' + (H - 120) + '" width="' + W + '" height="120" fill="url(#haze)"/>');
+    o.push('</svg>');
+    $('skyline').innerHTML = o.join('');
+  })();
+  // 名簿が最初から入っている版（本番用）なら、自動で読み込む
+  function applyPreload(){ if (window.LOTTERY_PRELOAD){ $('paste').value = window.LOTTERY_PRELOAD; load(window.LOTTERY_PRELOAD); } }
+  applyPreload();
+  // 公開用の版：名簿と当選者は暗号化して埋め込んである。パスワードで開いたときだけ、この端末のメモリに復号する（AES-GCM／PBKDF2）
+  if (window.LOTTERY_ENC){
+    var gate = $('gate'); gate.hidden = false; document.body.classList.add('gated');
+    function b64(s){ var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+    var tryOpen = async function(){
+      var pw = $('gatePw').value, msg = $('gateMsg'); if (!pw) return;
+      msg.textContent = '確認中…'; $('gateBtn').disabled = true;
+      try {
+        var E = window.LOTTERY_ENC, enc = new TextEncoder();
+        var km = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(E.salt), iterations: E.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(E.iv) }, key, b64(E.data));
+        var d = JSON.parse(new TextDecoder().decode(plain));
+        window.LOTTERY_PRELOAD = d.csv; window.LOTTERY_FIXED = d.fixed;
+        applyPreload(); gate.hidden = true; document.body.classList.remove('gated');
+      } catch (e) { msg.textContent = 'パスワードが違います。'; $('gateBtn').disabled = false; $('gatePw').select(); }
+    };
+    $('gateBtn').addEventListener('click', tryOpen);
+    $('gatePw').addEventListener('keydown', function(e){ if (e.key === 'Enter') tryOpen(); });
+    $('gatePw').focus();
+  }
+  // 景品の初期値（本番用の版）。開くたびにこの初期値から始まる（画面で書き換えれば、その回は変えられる）
+  if (window.LOTTERY_PRIZES){ $('prizes').value = window.LOTTERY_PRIZES; prizeSummary(); }
+  // 常に出すポスター画像（本番用は画像を中に埋め込み、なければ同じフォルダの poster.jpg）
+  (function(){
+    var img = $('posterImg');
+    img.onload = function(){ $('bgBlur').style.backgroundImage = 'url("' + img.src + '")'; document.body.classList.add('has-poster'); };
+    img.onerror = function(){ document.body.classList.remove('has-poster'); };
+    img.src = window.LOTTERY_POSTER || 'poster.jpg';
+    var bg = new Image();
+    bg.onload = function(){ $('cityBg').style.backgroundImage = 'url("' + bg.src + '")'; document.body.classList.add('has-photo'); };
+    bg.src = window.LOTTERY_BG || 'bg.jpg';
+  })();
+})();
+</script>
+</body>
+</html>
