@@ -66,7 +66,7 @@ body.live .poster{display:none}
 body.live.has-poster .bgblur{display:block;position:absolute;inset:-6%;z-index:0;background-size:cover;background-position:center 20%;filter:blur(46px) saturate(1.25);opacity:.62;pointer-events:none;
   -webkit-mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%);mask-image:linear-gradient(#000 0%,#000 40%,transparent 88%)}
 body.live .poster,body.live .draw,body.live .record{z-index:1}
-body.live.has-poster .poster{display:block;position:relative;height:100%;aspect-ratio:1199/1312;margin-top:0;border-radius:0;background:transparent;
+body.live.has-poster .poster{display:block;position:relative;height:100%;aspect-ratio:2.1/1;margin-top:0;border-radius:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 90%,transparent 100%);mask-composite:intersect}
 body.live .rec{background:rgba(13,11,14,.55);backdrop-filter:blur(6px);border-color:rgba(242,196,109,.28)}
@@ -106,7 +106,25 @@ body.live.has-photo .skyline,body.live.has-photo .bokeh,body.live.has-photo.has-
 body.live.has-photo .slot,body.live.has-photo .prize{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 36px rgba(0,0,0,.6)}
 body.live.has-poster .poster{-webkit-mask-image:none;mask-image:none;border-radius:6px;
   box-shadow:0 0 0 1px rgba(217,180,95,.85),0 0 0 6px rgba(7,8,15,1),0 0 0 7px rgba(217,180,95,.45),0 18px 60px rgba(0,0,0,.8),0 0 90px rgba(217,180,95,.18)}
-body.live.has-poster .poster img{border-radius:6px}
+/* ポスター：写真ではなく、画面の中で描く（高級感：漆黒×ネイビー×シャンパンゴールド）。サイズは cqw（ポスター幅の百分率） */
+.poster{container-type:size;background:
+  radial-gradient(60% 30% at 50% 12%,rgba(217,180,95,.22),transparent 70%),
+  radial-gradient(90% 40% at 50% 100%,rgba(30,48,96,.7),transparent 70%),
+  linear-gradient(180deg,#0b0e1c 0%,#0a0c18 60%,#06070e 100%);font-family:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif}
+.poster::before{content:"";position:absolute;inset:1.6cqw;border:1px solid rgba(217,180,95,.55);pointer-events:none;z-index:0}
+.poster .pt{position:absolute;left:0;right:0;top:2cqw;text-align:center;color:#F6E3A8}
+.pt1{font-size:1.9cqw;letter-spacing:.22em;color:#D9B45F}.pt1 span{opacity:.6}
+.pt3{font-size:8.6cqw;font-weight:900;line-height:1.05;letter-spacing:.14em;margin-top:.4cqw;background:linear-gradient(180deg,#FFF1C4 0%,#E6C06A 48%,#9E762A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .4cqw .8cqw rgba(0,0,0,.6))}
+.pt4{font-size:1.8cqw;letter-spacing:.3em;color:#F6E3A8;margin-top:.4cqw}
+.pc{position:absolute;box-sizing:border-box;border:1px solid rgba(217,180,95,.8);border-radius:.9cqw;background:linear-gradient(160deg,rgba(26,32,58,.95),rgba(10,12,24,.95));box-shadow:inset 0 0 0 .35cqw rgba(8,10,20,.9),inset 0 0 0 .42cqw rgba(217,180,95,.25);overflow:hidden}
+.medal{position:absolute;left:1.5cqw;top:1.5cqw;width:5.4cqw;height:5.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C4,#D9B45F 55%,#8a6420);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1c06;box-shadow:0 0 0 .3cqw #0a0c18,0 0 0 .5cqw rgba(217,180,95,.7);z-index:1}
+.medal b{font-size:3.2cqw;line-height:1;font-weight:900}.medal s{text-decoration:none;font-size:1.4cqw;font-weight:700;line-height:1}
+.poster .pi{position:absolute;left:0;top:0;width:100%;height:12.6cqw;object-fit:cover;display:block;border-bottom:1px solid rgba(217,180,95,.6)}
+.ptx{position:absolute;left:0;right:0;top:13cqw;bottom:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;text-align:center}
+.pn{font-size:3.9cqw;font-weight:900;color:#F6E3A8;letter-spacing:.03em;line-height:1.1;white-space:nowrap}.pn.sm{font-size:3cqw}
+.ps{font-size:1.65cqw;color:#CDBE95;letter-spacing:.06em;white-space:nowrap}
+.ps.off{font-size:4cqw;font-weight:900;color:#ff8a6a;letter-spacing:.02em;line-height:1}.ps.off small{font-size:2.2cqw}
+.pill{margin-top:.6cqw;font-size:1.8cqw;font-weight:700;color:#2a1c06;background:linear-gradient(180deg,#F6E3A8,#C99A3E);border-radius:99px;padding:.2cqw 2cqw;letter-spacing:.1em}
 body.live .prize{font-family:var(--serif);font-weight:700;letter-spacing:.16em;color:transparent;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text}
 body.live .slot{font-family:var(--serif);font-weight:700;letter-spacing:.04em;color:#FBF6EA;text-shadow:0 2px 24px rgba(217,180,95,.35)}
 body.live .slot.win{text-shadow:0 0 32px rgba(246,227,168,.75),0 0 8px rgba(217,180,95,.6)}
@@ -195,7 +213,34 @@ body.live .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width
   <div class="citybg" id="cityBg"></div>
   <div class="bokeh"></div>
   <div class="skyline" id="skyline"></div>
-  <div class="poster" id="poster"><img id="posterImg" alt="大抽選会の景品一覧"><div class="hl" id="posterHl"></div></div>
+  <div class="poster" id="poster">
+    <div class="pt">
+      <div class="pt1">Legacy New York<span> ・ </span>第6回 NY交流会</div>
+      <div class="pt3">大抽選会</div>
+      <div class="pt4">豪華景品が当たるチャンス</div>
+    </div>
+    <div class="pc" style="left:2.4%;top:17cqw;width:22.8%;height:26cqw">
+      <div class="medal"><b>1</b><s>等</s></div>
+      <div class="ptx"><div class="pn">Yogibo</div><div class="ps">ヨギボー</div><div class="pill">2名様</div></div>
+      <img class="pi" src="img/yogibo.jpg" alt="">
+    </div>
+    <div class="pc" style="left:26.8%;top:17cqw;width:22.8%;height:26cqw">
+      <div class="medal"><b>2</b><s>等</s></div>
+      <div class="ptx"><div class="pn sm">LINC</div><div class="ps">ORIGINAL MAKERS</div><div class="pill">3名様</div></div>
+      <img class="pi" src="img/linc.jpg" alt="">
+    </div>
+    <div class="pc" style="left:51.2%;top:17cqw;width:22.8%;height:26cqw">
+      <div class="medal"><b>3</b><s>等</s></div>
+      <div class="ptx"><div class="pn">Furoya</div><div class="ps">サウナ 無料招待</div><div class="pill">2名様</div></div>
+      <img class="pi" src="img/furoya.jpg" alt="">
+    </div>
+    <div class="pc" style="left:75.6%;top:17cqw;width:22.8%;height:26cqw">
+      <div class="medal"><b>4</b><s>等</s></div>
+      <div class="ptx"><div class="pn sm">居酒屋 ふたご</div><div class="ps off">30<small>%</small> OFF</div><div class="pill">3名様</div></div>
+      <img class="pi" src="img/futago.jpg" alt="">
+    </div>
+    <div class="hl" id="posterHl"></div>
+  </div>
   <div class="draw">
     <div class="prize" id="prizeName"></div>
     <div class="count" id="progress"></div>
@@ -222,8 +267,8 @@ body.live .record{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width
 </div>
 
 <script>
-window.LOTTERY_ENC = {"salt": "tKAk67NOLd7QPyUdDAiKYg==", "iv": "TtEQMhszc77R0pf6", "iter": 600000, "data": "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"};
-window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 LINC ORIGINAL MAKERS ×3\n2等 風呂屋 サウナ無料招待券 ×2\n1等 Yogibo（ヨギボー） ×3";
+window.LOTTERY_ENC = {"salt": "btIj+5UjsZlHXh4lCzLqgA==", "iv": "lUh1u6t4doxKsKuH", "iter": 600000, "data": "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"};
+window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 Furoya サウナ無料招待 ×2\n2等 LINC ORIGINAL MAKERS ×3\n1等 Yogibo ×2";
 </script>
 <script>
 (function(){
@@ -367,7 +412,7 @@ window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 LINC ORIGINAL 
   }
 
   // 「1等 Yogibo ×3」のように、先頭の「N等」でポスターの枠を光らせる
-  var HL = { 1: [2.9, 33.9, 46.3, 23.2], 2: [51.7, 33.9, 45.5, 23.2], 3: [2.9, 59.8, 46.3, 23.2], 4: [51.7, 59.8, 45.5, 23.2] };
+  var HL = { 1: [2.4, 35.7, 22.8, 54.6], 2: [26.8, 35.7, 22.8, 54.6], 3: [51.2, 35.7, 22.8, 54.6], 4: [75.6, 35.7, 22.8, 54.6] };
   function tierOf(name){
     var m = String(name).match(/^\s*([1-9１-９])\s*等/);
     return m ? parseInt(m[1].replace(/[１-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }), 10) : 0;
@@ -705,10 +750,7 @@ window.LOTTERY_PRIZES = "4等 居酒屋ふたご 30%OFF ×3\n3等 LINC ORIGINAL 
   if (window.LOTTERY_PRIZES){ $('prizes').value = window.LOTTERY_PRIZES; prizeSummary(); }
   // 常に出すポスター画像（本番用は画像を中に埋め込み、なければ同じフォルダの poster.jpg）
   (function(){
-    var img = $('posterImg');
-    img.onload = function(){ $('bgBlur').style.backgroundImage = 'url("' + img.src + '")'; document.body.classList.add('has-poster'); };
-    img.onerror = function(){ document.body.classList.remove('has-poster'); };
-    img.src = window.LOTTERY_POSTER || 'poster.jpg';
+    document.body.classList.add('has-poster');  // ポスターは画面の中で描く（画像ファイルは使わない）
     var bg = new Image();
     bg.onload = function(){ $('cityBg').style.backgroundImage = 'url("' + bg.src + '")'; document.body.classList.add('has-photo'); };
     bg.src = window.LOTTERY_BG || 'bg.jpg';
